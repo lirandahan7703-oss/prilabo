@@ -237,7 +237,6 @@
   /* Form */
   .form-sec { padding-block: 5.5rem 6rem; }
   .form-sec .wrap { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 900px) { .form-sec .wrap { grid-template-columns: 1fr 1fr; gap: 5rem; } }
   .form-sec h2 { color: #fff; }
   .form-sec .sub { color: #CDBFCB; margin-bottom: 1.5rem; }
   .quiet { border-inline-start: 2px solid var(--plum-line); padding-inline-start: 1rem; color: #CDBFCB; }
@@ -334,7 +333,7 @@
   <div class="top">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Prilabo">Pr<span class="dotless">ı</span>labo</a>
-      <a class="ghost" href="#demo">תיאום הדגמה</a>
+      <a class="ghost" href="https://prilabo.app/demo">תיאום הדגמה</a>
     </div>
   </div>
 
@@ -344,7 +343,7 @@
         <h1 class="rv"><span>הקליניקות מזמינות לבד.</span><br><em>אתם רק מאשרים.</em></h1>
         <p class="lede rv d1">Prilabo הוא פורטל הזמנות סגור למותגי קוסמטיקה במיתוג פרטי. הקליניקה ממלאת שאלון, אתם מקבלים סיכום AI ומאשרים בלחיצה, ומאותו רגע היא מזמינה בעצמה מקטלוג עם המחירים שלה והלוגו שלה.</p>
         <div class="rv d2">
-          <a class="cta" href="#demo">לתיאום הדגמה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+          <a class="cta" href="https://prilabo.app/demo">לתיאום הדגמה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
           <a class="link" href="#how">איך זה עובד</a>
         </div>
       </div>
@@ -463,20 +462,7 @@
       </div>
     </div>
     <div id="demo-box" class="rv d1">
-      <form id="demo-form" novalidate>
-        <label>שם מלא<input type="text" name="name" autocomplete="name" placeholder="איך לפנות אליכם" required></label>
-        <label>כתובת מייל<input type="email" name="email" autocomplete="email" dir="ltr" placeholder="you@example.com" required></label>
-        <label>טלפון<input type="tel" name="phone" autocomplete="tel" dir="ltr" placeholder="050-0000000" required></label>
-        <div class="err" id="err" aria-live="polite"></div>
-        <div>
-          <button class="cta" type="submit">לתיאום הדגמה</button>
-          <span class="note">הפרטים ישמשו רק ליצירת קשר בנוגע להדגמה.</span>
-        </div>
-      </form>
-      <div class="thanks" role="status">
-        <b>תודה, הפרטים התקבלו</b>
-        <p>נחזור אליכם במייל או בטלפון לתיאום מועד להדגמה.</p>
-      </div>
+      <a class="cta" href="https://prilabo.app/demo">לתיאום הדגמה</a>
     </div>
   </div>
 </section>
@@ -528,36 +514,6 @@
       counters.forEach(animateCount);
     }
 
-    var form = document.getElementById("demo-form");
-    var box = document.getElementById("demo-box");
-    var err = document.getElementById("err");
-    var WEBHOOK_URL = "https://hook.eu1.make.com/bcv4mre1qyyxha6d44ed8g2rwnqok9ae";
-    var submitBtn = form.querySelector('button[type="submit"]');
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = form.elements.name, email = form.elements.email, phone = form.elements.phone;
-      if (!name.value.trim()) { err.textContent = "נא להזין שם."; name.focus(); return; }
-      if (!email.validity.valid) { err.textContent = "כתובת המייל שהוזנה אינה תקינה."; email.focus(); return; }
-      var digits = phone.value.replace(/[\s-]/g, "");
-      if (!digits) { err.textContent = "נא להזין טלפון."; phone.focus(); return; }
-      if (!/^(0|\+?972)\d{8,9}$/.test(digits)) { err.textContent = "מספר הטלפון שהוזן אינו תקין."; phone.focus(); return; }
-      err.textContent = "";
-      if (submitBtn.disabled) return;
-      submitBtn.disabled = true;
-      var body = new URLSearchParams();
-      body.append("name", name.value);
-      body.append("email", email.value);
-      body.append("phone", phone.value);
-      fetch(WEBHOOK_URL, { method: "POST", body: body })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          box.classList.add("done");
-        })
-        .catch(function () {
-          err.textContent = "השליחה נכשלה. נסו שוב בעוד רגע.";
-        })
-        .then(function () { submitBtn.disabled = false; });
-    });
   })();
 </script>
 
